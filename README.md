@@ -31,6 +31,8 @@ def hello_world():
 Then assign the commands to names:
 ```python
 shell["hello"] = hello_world
+#OR
+shell.setcmd(hello_world, "hello")
 ```
 Finally, run the shell:
 ```python
