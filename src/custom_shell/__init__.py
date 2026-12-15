@@ -6,7 +6,7 @@ import click
 
 
 class Shell(cmd.Cmd):
-    def __init__(self, prompt: None|str = None, intro: str = ""):
+    def __init__(self, prompt: None | str = None, intro: str = ""):
         super().__init__()
         self.prompt = prompt if not prompt is None else f"({__name__}) "
         self.intro = intro
@@ -22,7 +22,7 @@ class Shell(cmd.Cmd):
                 raise
             except click.ClickException as exc:
                 exc.show()
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 print(exc)
         wrapper.__doc__ = func.help
 
