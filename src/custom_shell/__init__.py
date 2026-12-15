@@ -26,19 +26,7 @@ class Shell(cmd.Cmd):
 
         setattr(self, f"do_{cmd_name}", wrapper)
     def setcmd(self, func: click.Command | click.Group, cmd_name: str):
-        @wraps(func)  # pyright: ignore[reportArgumentType]
-        def wrapper(arg):
-            try:
-                func(shlex.split(arg), standalone_mode=False)
-            except (KeyboardInterrupt, click.Abort):
-                raise
-            except click.ClickException as exc:
-                exc.show()
-            except Exception as exc:
-                print(exc)
-
-        setattr(self, f"do_{cmd_name}", wrapper)
-
+        self.__setitem__(self, cmd_name, func)
 
 if __name__ == "__main__":
     Shell().cmdloop()
