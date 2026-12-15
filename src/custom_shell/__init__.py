@@ -28,7 +28,7 @@ class Shell(cmd.Cmd):
 
         setattr(self, f"do_{cmd_name}", wrapper)
     def setcmd(self, func: click.Command | click.Group, cmd_name: str):
-        self.__setitem__(self, cmd_name, func)
+        self.__setitem__(cmd_name, func)
 
 if __name__ == "__main__":
     Shell().cmdloop()
