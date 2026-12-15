@@ -6,10 +6,11 @@ import click
 
 
 class Shell(cmd.Cmd):
-    def __init__(self, prompt=None, intro=""):
+    def __init__(self, prompt: None|str = None, intro: str = ""):
         super().__init__()
         self.prompt = prompt if not prompt is None else f"({__name__}) "
         self.intro = intro
+        self.get_names = self.__dir__
     def run(self):
         self.cmdloop()
     def __setitem__(self, cmd_name: str, func: click.Command | click.Group):
@@ -23,6 +24,7 @@ class Shell(cmd.Cmd):
                 exc.show()
             except Exception as exc:
                 print(exc)
+        wrapper.__doc__ = func.help
 
         setattr(self, f"do_{cmd_name}", wrapper)
     def setcmd(self, func: click.Command | click.Group, cmd_name: str):
